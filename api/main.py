@@ -10,7 +10,9 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.model import load_model
+from api.rag_router import router as rag_router
 from api.schemas import HealthResponse, PredictRequest, PredictResponse
+from rag.generate import RagPipeline
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger("sentiment_api")
@@ -21,6 +23,7 @@ async def lifespan(app: FastAPI):
     """Charge le modèle une seule fois, avant la première requête."""
     logger.info("Démarrage de l'API...")
     app.state.classifier = load_model()
+    app.state.rag = RagPipeline()
     logger.info("Modèle chargé avec succès : %s", app.state.classifier.model_name)
     yield
     logger.info("Arrêt de l'API")
@@ -41,6 +44,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(rag_router)
 
 
 def _classifier():
