@@ -32,6 +32,8 @@ EXPERIENCE = "sentiment-app"
 
 def construire_pipeline(ngram_max: int, min_df: int, seed: int) -> Pipeline:
     """Vectorisation TF-IDF suivie d'une régression logistique."""
+    if ngram_max < 1:
+        raise ValueError("ngram_max doit être supérieur ou égal à 1")
     return Pipeline(
         [
             ("tfidf", TfidfVectorizer(ngram_range=(1, ngram_max), min_df=min_df)),

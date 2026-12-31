@@ -46,3 +46,9 @@ def test_les_fichiers_de_sortie_existent(projet_temporaire):
     assert hasattr(modele, "predict")
     assert metriques == {"f1_macro": round(f1, 4)}
     assert run_id
+
+
+@pytest.mark.parametrize("valeur", [0, -1])
+def test_ngram_max_invalide(valeur):
+    with pytest.raises(ValueError):
+        construire_pipeline(valeur, 2, 42)

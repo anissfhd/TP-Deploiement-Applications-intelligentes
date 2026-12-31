@@ -42,3 +42,9 @@ def test_option_ngram_max_remplace_params_et_se_journalise(projet_temporaire, ur
     run = MlflowClient().get_run(run_id)
     assert run.data.params["ngram_range"] == "1-3"
     assert abs(run.data.metrics["f1_macro"] - f1) < 1e-9
+
+
+def test_seed_du_projet(projet_temporaire, uri_mlflow, params_du_projet):
+    _, run_id = main(projet_temporaire, uri_mlflow)
+    run = MlflowClient(tracking_uri=uri_mlflow).get_run(run_id)
+    assert run.data.params["seed"] == str(params_du_projet["train"]["seed"])
