@@ -1,0 +1,21 @@
+text,attendu,difficulte,erreur_connue
+"Colis reçu en deux jours, tout est parfait",POSITIVE,,
+"Très satisfait de mon achat, je recommande",POSITIVE,,
+"Le produit est conforme à la photo",POSITIVE,,
+"Service client rapide et très gentil",POSITIVE,,
+"Bon rapport qualité prix, je rachèterai",POSITIVE,,
+"Emballage soigné et livraison en avance",POSITIVE,,
+"Application simple, je suis content",POSITIVE,,
+"Produit cassé, je demande un remboursement",NEGATIVE,,
+"Commande jamais arrivée, service injoignable",NEGATIVE,,
+"Très déçu, la qualité est mauvaise",NEGATIVE,,« très » est appris comme positif
+"L'application plante tout le temps",NEGATIVE,,
+"Facture fausse et aucune réponse du service",NEGATIVE,,
+"Taille trop petite, retour payant",NEGATIVE,,
+"Je ne recommande pas ce produit",NEGATIVE,négation,la négation n'est pas comprise
+"Pas déçu du tout, c'est un bon achat",POSITIVE,négation,la négation n'est pas comprise
+"Bravo, encore un colis cassé",NEGATIVE,ironie,
+"Livraison rapide, mais le produit est cassé",NEGATIVE,avis mitigé,
+"Livraison en retard, mais je suis très satisfait",POSITIVE,avis mitigé,
+"Le repas était froid et le serveur désagréable",NEGATIVE,autre domaine,
+"La chambre était propre et la vue magnifique",POSITIVE,autre domaine,

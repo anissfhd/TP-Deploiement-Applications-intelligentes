@@ -5,10 +5,23 @@ predict() de src/predict.py, qui charge models/sentiment.joblib une seule fois.
 """
 import sys
 from pathlib import Path
+from typing import TypedDict
+
+from api.schemas import Etiquette
 
 RACINE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RACINE / "src"))
-from predict import MODELE, charger_modele, predict as _predict  # noqa: E402  (fonctions du TP2)
+from predict import charger_modele  # noqa: E402  (fonctions du TP2)
+from predict import predict as _predict  # noqa: E402
+
+SEUIL_ABSTENTION = 0.60  # sous ce seuil, l'avis va à une personne
+CORRESPONDANCE: dict[str, Etiquette] = {"positive": "POSITIVE", "negative": "NEGATIVE"}
+
+
+class Resultat(TypedDict):
+    label: Etiquette
+    score: float
+    text: str
 
 
 class SentimentClassifier:
@@ -17,12 +30,18 @@ class SentimentClassifier:
     model_name = "tfidf-logreg (TP2, models/sentiment.joblib)"
 
     def __init__(self) -> None:
-        charger_modele()  # échoue immédiatement si le joblib manque : on ne démarre pas sans modèle
+        modele = charger_modele()  # échoue si le fichier manque
+        inconnues = set(modele.classes_) - set(CORRESPONDANCE)
+        if inconnues:
+            raise RuntimeError(f"classes inconnues dans le modèle : {sorted(inconnues)}")
 
-    def predict(self, text: str) -> dict:
+    def predict(self, text: str) -> Resultat:
         """Renvoie {'label': 'POSITIVE'|'NEGATIVE', 'score': float, 'text': aperçu}."""
         r = _predict(text)  # lève ValueError si le texte est vide
-        return {"label": r["label"].upper(), "score": r["score"], "text": text[:100]}
+        label: Etiquette = "INDETERMINE"
+        if r["score"] >= SEUIL_ABSTENTION:
+            label = CORRESPONDANCE[r["label"]]
+        return {"label": label, "score": r["score"], "text": text[:100]}
 
 
 def load_model() -> SentimentClassifier:
