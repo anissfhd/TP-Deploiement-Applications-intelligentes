@@ -5,7 +5,7 @@ Cours « Développement et déploiement d'applications intelligentes ».
 
 L'application lit un avis et dit s'il est positif ou négatif.
 
-Pour télécharger le projet : `git clone https://github.com/anissfhd/sentiment-app.git`
+Pour télécharger le projet : `git clone https://github.com/anissfhd/TP-Deploiement-Applications-intelligentes.git`
 
 ## Installation (3 commandes)
 
