@@ -5,6 +5,10 @@ Le numéro de version suit les TP : 0.N.0 à la fin du TP N. Chaque version publ
 ## Non publié
 
 - Ajout de la fiche modèle.
+- Docker et Docker Compose (étiquette `tp6`).
+- RAG local, facultatif dans l'API (étiquette `tp7`).
+- Pipeline Kubeflow (étiquette `tp8`).
+- Projet MLflow et DVC dans `tp5_mlflow_dvc/`.
 
 ## 0.6.0 (TP6) : le paquet
 
