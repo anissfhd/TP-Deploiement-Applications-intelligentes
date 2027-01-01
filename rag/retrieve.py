@@ -27,7 +27,7 @@ class Retriever:
         r = self.col.query(query_embeddings=[vecteur], n_results=min(k, total), where=where,
                            include=["documents", "metadatas", "distances"])
         hits = []
-        for doc, meta, distance in zip(r["documents"][0], r["metadatas"][0], r["distances"][0]):
+        for doc, meta, distance in zip(r["documents"][0], r["metadatas"][0], r["distances"][0], strict=True):
             hits.append(Hit(round(1.0 - float(distance), 4), meta["source"], meta["section"],
                             meta["tp"], doc))
         return hits

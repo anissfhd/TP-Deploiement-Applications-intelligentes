@@ -16,7 +16,7 @@ JEU = RACINE / "data" / "eval" / "questions.jsonl"
 
 def charger(chemin: Path = JEU) -> list[dict]:
     with open(chemin, encoding="utf-8") as f:
-        return [json.loads(l) for l in f if l.strip()]
+        return [json.loads(ligne) for ligne in f if ligne.strip()]
 
 
 def moyenne(valeurs) -> float:

@@ -5,17 +5,19 @@ Doc    : http://localhost:8000/docs
 """
 import logging
 from contextlib import asynccontextmanager
+from importlib.util import find_spec
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.model import load_model
-from api.rag_router import router as rag_router
 from api.schemas import HealthResponse, PredictRequest, PredictResponse
-from rag.generate import RagPipeline
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger("sentiment_api")
+
+# Le RAG du TP7 est facultatif : l'image Docker du TP6 ne contient pas ses bibliothèques.
+AVEC_RAG = all(find_spec(m) for m in ("rag", "llm", "openai", "chromadb", "sentence_transformers"))
 
 
 @asynccontextmanager
@@ -23,7 +25,10 @@ async def lifespan(app: FastAPI):
     """Charge le modèle une seule fois, avant la première requête."""
     logger.info("Démarrage de l'API...")
     app.state.classifier = load_model()
-    app.state.rag = RagPipeline()
+    if AVEC_RAG:
+        from rag.generate import RagPipeline
+
+        app.state.rag = RagPipeline()
     logger.info("Modèle chargé avec succès : %s", app.state.classifier.model_name)
     yield
     logger.info("Arrêt de l'API")
@@ -45,7 +50,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(rag_router)
+if AVEC_RAG:
+    from api.rag_router import router as rag_router
+
+    app.include_router(rag_router)
 
 
 def _classifier():

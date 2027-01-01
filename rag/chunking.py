@@ -22,7 +22,9 @@ class Chunk:
 
 def sections(markdown: str) -> list[tuple[str, str]]:
     """Liste de (titre, corps) ; le texte avant le premier titre a un titre vide."""
-    resultat, titre, lignes, dans_code = [], "", [], False
+    resultat: list[tuple[str, str]] = []
+    lignes: list[str] = []
+    titre, dans_code = "", False
     for ligne in markdown.splitlines():
         if ligne.strip().startswith("```"):
             dans_code = not dans_code
