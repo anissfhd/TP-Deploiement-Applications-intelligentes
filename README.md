@@ -39,6 +39,8 @@ La démarche complète de test, étape par étape, est dans `TESTS.md`.
 | 7 | RAG local | `rag/`, `llm/`, `docs/RAPPORT_TP7.md`, étiquette `tp7` |
 | 8 | Kubeflow Pipelines | `tp8/`, `docs/RAPPORT_TP8.md`, étiquette `tp8` |
 
+Mes comptes rendus (notebook et PDF) sont dans `comptes_rendus/`, un par TP. Les TP 5 et 6 en ont deux.
+
 ## Lancer l'application
 
 Il faut d'abord créer le modèle :

@@ -28,4 +28,5 @@ Dockerfile*
 # Autres parties du cours, inutiles dans l'image
 tp5_mlflow_dvc/
 tp8/
+comptes_rendus/
 pieges/
