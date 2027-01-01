@@ -17,8 +17,9 @@ RACINE = Path(__file__).resolve().parents[1]
 
 
 def chemin_modele() -> Path:
-    """Le chemin vient de SENTIMENT_MODELE, sinon du dossier models/ du dépôt."""
-    return Path(os.environ.get("SENTIMENT_MODELE") or RACINE / "models" / "sentiment.joblib")
+    """Le chemin vient de MODEL_PATH (Docker) ou SENTIMENT_MODELE, sinon du dossier models/."""
+    choisi = os.environ.get("MODEL_PATH") or os.environ.get("SENTIMENT_MODELE")
+    return Path(choisi or RACINE / "models" / "sentiment.joblib")
 
 
 MODELE = chemin_modele()

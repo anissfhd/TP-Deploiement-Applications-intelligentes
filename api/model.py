@@ -6,9 +6,10 @@ predict() de sentiment_app/predict.py, qui charge models/sentiment.joblib une se
 from typing import TypedDict
 
 from api.schemas import Etiquette
-from sentiment_app.predict import charger_modele
+from sentiment_app.predict import charger_modele, chemin_modele
 from sentiment_app.predict import predict as _predict
 
+MODEL_PATH = chemin_modele()  # lu dans l'environnement, réglé par docker-compose.yml
 SEUIL_ABSTENTION = 0.60  # sous ce seuil, l'avis va à une personne
 CORRESPONDANCE: dict[str, Etiquette] = {"positive": "POSITIVE", "negative": "NEGATIVE"}
 
