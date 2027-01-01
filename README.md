@@ -60,7 +60,7 @@ La page est à l'adresse http://localhost:8501.
 
 - Le modèle et le fichier `.env` ne sont pas dans Git.
 - Le RAG est facultatif. Il demande `requirements-rag.txt` et Ollama. Sans lui, l'API marche quand même.
-- Les données DVC sont dans un dossier de mon PC. Ailleurs, `dvc pull` ne marche pas. Il faut lancer `dvc repro`.
+- Les données DVC sont dans un dossier de mon PC. Ailleurs, `dvc pull` ne marche pas. Il faut d'abord lancer `python src/make_demo.py`, puis `dvc repro`.
 - Un test échoue : `test_each_member_has_committed`. Il demande les commits de deux personnes.
 
 ## Membres du binôme
